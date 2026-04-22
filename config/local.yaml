@@ -1,0 +1,11 @@
+﻿env: "local" # local, dev, prod
+connection_string: "postgresql://jobuser:jobpass@localhost:5432/job-platform?sslmode=disable"
+jwt:
+  realm: "recruitment-platform"
+  key: "change-me-super-secret"
+  timeout_sec: 3600
+  max_refresh: 86400
+http_server:
+  address: ":8080"
+  timeout: 4s
+  idle_timeout: 60s

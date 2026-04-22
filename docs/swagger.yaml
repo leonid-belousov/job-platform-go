@@ -1,0 +1,2896 @@
+basePath: /api/v1
+definitions:
+  dto.AdminAuditLogListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.AdminAuditLogResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.AdminAuditLogResponse:
+    properties:
+      actionType:
+        example: approve
+        type: string
+      adminUserId:
+        example: 10
+        type: integer
+      createdAt:
+        example: "2026-04-21T18:00:00Z"
+        type: string
+      details:
+        example: Vacancy approved by admin
+        type: string
+      entityId:
+        example: 55
+        type: integer
+      entityType:
+        example: vacancy
+        type: string
+      id:
+        example: 1
+        type: integer
+    type: object
+  dto.AdminRejectVacancyRequest:
+    properties:
+      reason:
+        type: string
+    type: object
+  dto.ApplicationEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ApplicationResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.ApplicationListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ApplicationResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.ApplicationResponse:
+    properties:
+      appliedAt:
+        type: string
+      candidateUserId:
+        type: integer
+      coverLetter:
+        type: string
+      id:
+        type: integer
+      resumeId:
+        type: integer
+      status:
+        type: string
+      updatedAt:
+        type: string
+      vacancyId:
+        type: integer
+    type: object
+  dto.AuthTokenData:
+    properties:
+      accessToken:
+        example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        type: string
+      expiresAt:
+        example: 1712345678
+        type: integer
+      refreshToken:
+        example: refresh-token
+        type: string
+      tokenType:
+        example: Bearer
+        type: string
+    type: object
+  dto.AuthTokenEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.AuthTokenData'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.CandidateProfileEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.CandidateProfileResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.CandidateProfileListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.CandidateProfileResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.CandidateProfileResponse:
+    properties:
+      about:
+        type: string
+      birthDate:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      createdAt:
+        type: string
+      desiredPosition:
+        type: string
+      expectedSalary:
+        type: number
+      experienceYears:
+        type: integer
+      firstName:
+        type: string
+      gender:
+        type: string
+      id:
+        type: integer
+      isProfilePublic:
+        type: boolean
+      isSearchActive:
+        type: boolean
+      lastName:
+        type: string
+      middleName:
+        type: string
+      photoUrl:
+        type: string
+      salaryCurrency:
+        type: string
+      updatedAt:
+        type: string
+      userId:
+        type: integer
+    type: object
+  dto.CompanyEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.CompanyResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.CompanyListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.CompanyResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.CompanyResponse:
+    properties:
+      address:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      logoUrl:
+        type: string
+      name:
+        type: string
+      slug:
+        type: string
+      updatedAt:
+        type: string
+      verificationStatus:
+        type: string
+      websiteUrl:
+        type: string
+    type: object
+  dto.ContentPageEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ContentPageResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.ContentPageListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ContentPageResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.ContentPageResponse:
+    properties:
+      content:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      languageCode:
+        type: string
+      metaDescription:
+        type: string
+      metaTitle:
+        type: string
+      publishedAt:
+        type: string
+      slug:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  dto.CounterData:
+    properties:
+      updatedCount:
+        example: 12
+        type: integer
+    type: object
+  dto.CounterEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.CounterData'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.CreateApplicationRequest:
+    properties:
+      coverLetter:
+        type: string
+      resumeId:
+        type: integer
+      vacancyId:
+        type: integer
+    required:
+    - vacancyId
+    type: object
+  dto.CreateCandidateProfileRequest:
+    properties:
+      about:
+        type: string
+      birthDate:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      desiredPosition:
+        type: string
+      expectedSalary:
+        type: number
+      experienceYears:
+        type: integer
+      firstName:
+        type: string
+      gender:
+        type: string
+      isProfilePublic:
+        type: boolean
+      isSearchActive:
+        type: boolean
+      lastName:
+        type: string
+      middleName:
+        type: string
+      photoUrl:
+        type: string
+      salaryCurrency:
+        type: string
+    required:
+    - firstName
+    - lastName
+    type: object
+  dto.CreateCompanyRequest:
+    properties:
+      address:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      description:
+        type: string
+      logoUrl:
+        type: string
+      name:
+        type: string
+      slug:
+        type: string
+      websiteUrl:
+        type: string
+    required:
+    - name
+    - slug
+    type: object
+  dto.CreateContentPageRequest:
+    properties:
+      content:
+        type: string
+      languageCode:
+        type: string
+      metaDescription:
+        type: string
+      metaTitle:
+        type: string
+      slug:
+        type: string
+      title:
+        type: string
+    required:
+    - content
+    - languageCode
+    - slug
+    - title
+    type: object
+  dto.CreateEmployerProfileRequest:
+    properties:
+      companyId:
+        type: integer
+      firstName:
+        type: string
+      jobTitle:
+        type: string
+      lastName:
+        type: string
+    required:
+    - companyId
+    - firstName
+    - lastName
+    type: object
+  dto.CreateResumeRequest:
+    properties:
+      fileUrl:
+        type: string
+      isPrimary:
+        type: boolean
+      isPublic:
+        type: boolean
+      summary:
+        type: string
+      title:
+        type: string
+    required:
+    - title
+    type: object
+  dto.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      phone:
+        type: string
+      role:
+        enum:
+        - candidate
+        - employer
+        - recruiter
+        - admin
+        type: string
+    required:
+    - email
+    - password
+    - role
+    type: object
+  dto.CreateVacancyRequest:
+    properties:
+      city:
+        type: string
+      companyId:
+        type: integer
+      country:
+        type: string
+      description:
+        type: string
+      employmentType:
+        type: string
+      experienceLevel:
+        type: string
+      requirements:
+        type: string
+      responsibilities:
+        type: string
+      salaryCurrency:
+        type: string
+      salaryFrom:
+        type: number
+      salaryTo:
+        type: number
+      title:
+        type: string
+      workFormat:
+        type: string
+    required:
+    - companyId
+    - description
+    - employmentType
+    - experienceLevel
+    - title
+    - workFormat
+    type: object
+  dto.EmployerProfileEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.EmployerProfileResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.EmployerProfileResponse:
+    properties:
+      company:
+        $ref: '#/definitions/dto.CompanyResponse'
+      companyId:
+        type: integer
+      createdAt:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: integer
+      jobTitle:
+        type: string
+      lastName:
+        type: string
+      updatedAt:
+        type: string
+      userId:
+        type: integer
+    type: object
+  dto.EmptyEnvelope:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.ErrorEnvelope:
+    properties:
+      data: {}
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.ErrorResponse:
+    properties:
+      code:
+        example: validation_error
+        type: string
+      details: {}
+      message:
+        example: validation failed
+        type: string
+    type: object
+  dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dto.NotificationEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.NotificationResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.NotificationListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.NotificationResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.NotificationResponse:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: integer
+      isRead:
+        type: boolean
+      message:
+        type: string
+      readAt:
+        type: string
+      relatedEntityId:
+        type: integer
+      relatedEntityType:
+        type: string
+      title:
+        type: string
+      type:
+        type: string
+      userId:
+        type: integer
+    type: object
+  dto.PageMeta:
+    properties:
+      page:
+        example: 1
+        type: integer
+      pageSize:
+        example: 20
+        type: integer
+      total:
+        example: 150
+        type: integer
+    type: object
+  dto.ResumeEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.ResumeResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.ResumeListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ResumeResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.ResumeResponse:
+    properties:
+      candidateProfileId:
+        type: integer
+      createdAt:
+        type: string
+      fileUrl:
+        type: string
+      id:
+        type: integer
+      isPrimary:
+        type: boolean
+      isPublic:
+        type: boolean
+      status:
+        type: string
+      summary:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  dto.UpdateApplicationStatusRequest:
+    properties:
+      status:
+        enum:
+        - sent
+        - viewed
+        - in_review
+        - interview
+        - rejected
+        - hired
+        type: string
+    required:
+    - status
+    type: object
+  dto.UpdateCandidateProfileRequest:
+    properties:
+      about:
+        type: string
+      birthDate:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      desiredPosition:
+        type: string
+      expectedSalary:
+        type: number
+      experienceYears:
+        type: integer
+      firstName:
+        type: string
+      gender:
+        type: string
+      isProfilePublic:
+        type: boolean
+      isSearchActive:
+        type: boolean
+      lastName:
+        type: string
+      middleName:
+        type: string
+      photoUrl:
+        type: string
+      salaryCurrency:
+        type: string
+    type: object
+  dto.UpdateCompanyRequest:
+    properties:
+      address:
+        type: string
+      city:
+        type: string
+      country:
+        type: string
+      description:
+        type: string
+      logoUrl:
+        type: string
+      name:
+        type: string
+      verificationStatus:
+        type: string
+      websiteUrl:
+        type: string
+    type: object
+  dto.UpdateContentPageRequest:
+    properties:
+      content:
+        type: string
+      metaDescription:
+        type: string
+      metaTitle:
+        type: string
+      status:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.UpdateEmployerProfileRequest:
+    properties:
+      firstName:
+        type: string
+      jobTitle:
+        type: string
+      lastName:
+        type: string
+    type: object
+  dto.UpdateResumeRequest:
+    properties:
+      fileUrl:
+        type: string
+      isPrimary:
+        type: boolean
+      isPublic:
+        type: boolean
+      status:
+        type: string
+      summary:
+        type: string
+      title:
+        type: string
+    type: object
+  dto.UpdateUserRequest:
+    properties:
+      isEmailVerified:
+        type: boolean
+      isPhoneVerified:
+        type: boolean
+      phone:
+        type: string
+      status:
+        type: string
+    type: object
+  dto.UpdateVacancyRequest:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      description:
+        type: string
+      employmentType:
+        type: string
+      experienceLevel:
+        type: string
+      requirements:
+        type: string
+      responsibilities:
+        type: string
+      salaryCurrency:
+        type: string
+      salaryFrom:
+        type: number
+      salaryTo:
+        type: number
+      status:
+        type: string
+      title:
+        type: string
+      workFormat:
+        type: string
+    type: object
+  dto.UserEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.UserResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.UserListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.UserResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.UserResponse:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      isEmailVerified:
+        type: boolean
+      isPhoneVerified:
+        type: boolean
+      lastLoginAt:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+      status:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  dto.VacancyEnvelope:
+    properties:
+      data:
+        $ref: '#/definitions/dto.VacancyResponse'
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta: {}
+    type: object
+  dto.VacancyListEnvelope:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.VacancyResponse'
+        type: array
+      error:
+        $ref: '#/definitions/dto.ErrorResponse'
+      meta:
+        $ref: '#/definitions/dto.PageMeta'
+    type: object
+  dto.VacancyResponse:
+    properties:
+      archivedAt:
+        type: string
+      city:
+        type: string
+      companyId:
+        type: integer
+      country:
+        type: string
+      createdAt:
+        type: string
+      createdByUserId:
+        type: integer
+      description:
+        type: string
+      employmentType:
+        type: string
+      experienceLevel:
+        type: string
+      id:
+        type: integer
+      publishedAt:
+        type: string
+      requirements:
+        type: string
+      responsibilities:
+        type: string
+      salaryCurrency:
+        type: string
+      salaryFrom:
+        type: number
+      salaryTo:
+        type: number
+      status:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+      workFormat:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: API платформы по подбору персонала
+  license:
+    name: Proprietary
+  termsOfService: https://example.com/terms
+  title: Job Platform API
+  version: "1.0"
+paths:
+  /admin/audit-logs:
+    get:
+      description: Возвращает список событий административного аудита
+      parameters:
+      - description: ID администратора
+        in: query
+        name: adminUserId
+        type: string
+      - description: Тип сущности
+        in: query
+        name: entityType
+        type: string
+      - description: ID сущности
+        in: query
+        name: entityId
+        type: string
+      - description: Тип действия
+        in: query
+        name: actionType
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AdminAuditLogListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Журнал аудита
+      tags:
+      - admin
+  /admin/companies:
+    get:
+      description: Возвращает список компаний для администратора
+      parameters:
+      - description: Поиск
+        in: query
+        name: q
+        type: string
+      - description: Статус верификации
+        in: query
+        name: verificationStatus
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Список компаний
+      tags:
+      - admin
+  /admin/companies/{id}/reject-verification:
+    post:
+      description: Отклоняет запрос на верификацию компании
+      parameters:
+      - description: ID компании
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Отклонить верификацию компании
+      tags:
+      - admin
+  /admin/companies/{id}/verify:
+    post:
+      description: Подтверждает верификацию компании
+      parameters:
+      - description: ID компании
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Верифицировать компанию
+      tags:
+      - admin
+  /admin/users:
+    get:
+      description: Возвращает список пользователей для администратора
+      parameters:
+      - description: Роль пользователя
+        in: query
+        name: role
+        type: string
+      - description: Статус пользователя
+        in: query
+        name: status
+        type: string
+      - description: Поиск
+        in: query
+        name: q
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Список пользователей
+      tags:
+      - admin
+  /admin/users/{id}/block:
+    post:
+      description: Блокирует пользователя по ID
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Заблокировать пользователя
+      tags:
+      - admin
+  /admin/users/{id}/unblock:
+    post:
+      description: Снимает блокировку с пользователя по ID
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Разблокировать пользователя
+      tags:
+      - admin
+  /admin/vacancies/{id}/approve:
+    post:
+      description: Подтверждает публикацию вакансии
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Одобрить вакансию
+      tags:
+      - admin
+  /admin/vacancies/{id}/reject:
+    post:
+      consumes:
+      - application/json
+      description: Отклоняет вакансию по результатам модерации
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Причина отклонения
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AdminRejectVacancyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Отклонить вакансию
+      tags:
+      - admin
+  /admin/vacancies/moderation:
+    get:
+      description: Возвращает список вакансий, ожидающих решения администратора
+      parameters:
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Вакансии на модерации
+      tags:
+      - admin
+  /applications:
+    post:
+      consumes:
+      - application/json
+      description: Создает отклик кандидата на вакансию
+      parameters:
+      - description: Отклик
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateApplicationRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ApplicationEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Откликнуться на вакансию
+      tags:
+      - applications
+  /applications/{id}:
+    get:
+      description: Возвращает отклик по ID с учетом прав доступа
+      parameters:
+      - description: ID отклика
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ApplicationEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Получить отклик
+      tags:
+      - applications
+  /applications/{id}/cancel:
+    post:
+      description: Отменяет отклик текущего кандидата
+      parameters:
+      - description: ID отклика
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ApplicationEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Отменить отклик
+      tags:
+      - applications
+  /applications/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      description: Обновляет статус отклика работодателем или рекрутером
+      parameters:
+      - description: ID отклика
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новый статус
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateApplicationStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ApplicationEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Обновить статус отклика
+      tags:
+      - applications
+  /applications/me:
+    get:
+      description: Возвращает список откликов текущего кандидата
+      parameters:
+      - description: Статус отклика
+        in: query
+        name: status
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ApplicationListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Мои отклики
+      tags:
+      - applications
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Аутентифицирует пользователя по email/логину и паролю, возвращает
+        JWT access token и при наличии refresh token
+      parameters:
+      - description: Данные для входа
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AuthTokenEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Вход в систему
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      description: Завершает пользовательскую сессию и инвалидирует токен, если это
+        поддерживается middleware
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.EmptyEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Выход из системы
+      tags:
+      - auth
+  /auth/refresh:
+    get:
+      description: Обновляет JWT access token по refresh token или текущей auth-сессии
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AuthTokenEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Обновить токен
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Создает нового пользователя с выбранной ролью и базовыми учетными
+        данными
+      parameters:
+      - description: Данные регистрации
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.UserEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Регистрация пользователя
+      tags:
+      - auth
+  /candidate-profiles/me:
+    get:
+      description: Возвращает профиль кандидата текущего пользователя
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CandidateProfileEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Получить свой профиль кандидата
+      tags:
+      - candidate-profiles
+    post:
+      consumes:
+      - application/json
+      description: Создает профиль кандидата для текущего пользователя
+      parameters:
+      - description: Данные профиля кандидата
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateCandidateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.CandidateProfileEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Создать профиль кандидата
+      tags:
+      - candidate-profiles
+    put:
+      consumes:
+      - application/json
+      description: Обновляет профиль кандидата текущего пользователя
+      parameters:
+      - description: Данные профиля кандидата
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateCandidateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CandidateProfileEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Обновить свой профиль кандидата
+      tags:
+      - candidate-profiles
+  /candidate-profiles/search:
+    get:
+      description: Возвращает список профилей кандидатов с фильтрацией и пагинацией
+      parameters:
+      - description: Поисковый запрос
+        in: query
+        name: q
+        type: string
+      - description: Город
+        in: query
+        name: city
+        type: string
+      - description: Желаемая должность
+        in: query
+        name: desiredPosition
+        type: string
+      - description: Опыт от
+        in: query
+        name: experienceFrom
+        type: string
+      - description: Зарплата от
+        in: query
+        name: salaryFrom
+        type: string
+      - description: Зарплата до
+        in: query
+        name: salaryTo
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CandidateProfileListEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Поиск кандидатов
+      tags:
+      - candidate-profiles
+  /candidate-profiles/user/{userId}:
+    get:
+      description: Возвращает профиль кандидата по ID пользователя
+      parameters:
+      - description: ID пользователя
+        in: path
+        name: userId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CandidateProfileEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Получить профиль кандидата по user ID
+      tags:
+      - candidate-profiles
+  /companies:
+    get:
+      description: Возвращает список компаний с фильтрацией и пагинацией
+      parameters:
+      - description: Поиск
+        in: query
+        name: q
+        type: string
+      - description: Город
+        in: query
+        name: city
+        type: string
+      - description: Статус верификации
+        in: query
+        name: verificationStatus
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyListEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Список компаний
+      tags:
+      - companies
+    post:
+      consumes:
+      - application/json
+      description: Создает карточку компании
+      parameters:
+      - description: Данные компании
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateCompanyRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.CompanyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Создать компанию
+      tags:
+      - companies
+  /companies/{id}:
+    get:
+      description: Возвращает карточку компании по идентификатору
+      parameters:
+      - description: ID компании
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Получить компанию по ID
+      tags:
+      - companies
+    put:
+      consumes:
+      - application/json
+      description: Обновляет данные компании
+      parameters:
+      - description: ID компании
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные компании
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateCompanyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Обновить компанию
+      tags:
+      - companies
+  /companies/slug/{slug}:
+    get:
+      description: Возвращает карточку компании по slug
+      parameters:
+      - description: Slug компании
+        in: path
+        name: slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CompanyEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Получить компанию по slug
+      tags:
+      - companies
+  /content-pages:
+    get:
+      description: Возвращает список контентных страниц с фильтрацией
+      parameters:
+      - description: Статус страницы
+        in: query
+        name: status
+        type: string
+      - description: Язык
+        in: query
+        name: lang
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ContentPageListEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Список контентных страниц
+      tags:
+      - content-pages
+    post:
+      consumes:
+      - application/json
+      description: Создает новую контентную страницу
+      parameters:
+      - description: Данные страницы
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateContentPageRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ContentPageEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Создать контентную страницу
+      tags:
+      - content-pages
+  /content-pages/{id}:
+    put:
+      consumes:
+      - application/json
+      description: Обновляет данные контентной страницы
+      parameters:
+      - description: ID страницы
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные страницы
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateContentPageRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ContentPageEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Обновить контентную страницу
+      tags:
+      - content-pages
+  /content-pages/{id}/publish:
+    post:
+      description: Публикует страницу
+      parameters:
+      - description: ID страницы
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ContentPageEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Опубликовать контентную страницу
+      tags:
+      - content-pages
+  /content-pages/{slug}:
+    get:
+      description: Возвращает опубликованную страницу по slug и языку
+      parameters:
+      - description: Slug страницы
+        in: path
+        name: slug
+        required: true
+        type: string
+      - description: Язык
+        in: query
+        name: lang
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ContentPageEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Получить контентную страницу
+      tags:
+      - content-pages
+  /content-pages/id/{id}:
+    get:
+      description: Возвращает страницу по идентификатору
+      parameters:
+      - description: ID страницы
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ContentPageEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Получить контентную страницу по ID
+      tags:
+      - content-pages
+  /employer-profile/me:
+    get:
+      description: Возвращает профиль работодателя текущего пользователя
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.EmployerProfileEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Получить профиль работодателя
+      tags:
+      - employer-profile
+    post:
+      consumes:
+      - application/json
+      description: Создает профиль работодателя для текущего авторизованного пользователя.
+        При необходимости также связывает или создает компанию
+      parameters:
+      - description: Данные профиля работодателя
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateEmployerProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.EmployerProfileEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Создать профиль работодателя
+      tags:
+      - employer-profile
+    put:
+      consumes:
+      - application/json
+      description: Обновляет профиль работодателя текущего пользователя
+      parameters:
+      - description: Данные профиля работодателя
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateEmployerProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.EmployerProfileEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Обновить профиль работодателя
+      tags:
+      - employer-profile
+  /notifications/{id}:
+    get:
+      description: Возвращает уведомление по ID с учетом прав доступа
+      parameters:
+      - description: ID уведомления
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.NotificationEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Получить уведомление
+      tags:
+      - notifications
+  /notifications/{id}/read:
+    post:
+      description: Помечает выбранное уведомление как прочитанное
+      parameters:
+      - description: ID уведомления
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.NotificationEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Пометить уведомление как прочитанное
+      tags:
+      - notifications
+  /notifications/me:
+    get:
+      description: Возвращает список уведомлений текущего пользователя
+      parameters:
+      - description: Фильтр по прочитанности
+        in: query
+        name: isRead
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.NotificationListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Список моих уведомлений
+      tags:
+      - notifications
+  /notifications/read-all:
+    post:
+      description: Помечает все уведомления текущего пользователя как прочитанные
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CounterEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Пометить все уведомления как прочитанные
+      tags:
+      - notifications
+  /resumes:
+    post:
+      consumes:
+      - application/json
+      description: Создает новое резюме текущего кандидата
+      parameters:
+      - description: Данные резюме
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateResumeRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ResumeEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Создать резюме
+      tags:
+      - resumes
+  /resumes/{id}:
+    get:
+      description: Возвращает резюме по ID с учетом прав доступа
+      parameters:
+      - description: ID резюме
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ResumeEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Получить резюме
+      tags:
+      - resumes
+    put:
+      consumes:
+      - application/json
+      description: Обновляет резюме текущего пользователя
+      parameters:
+      - description: ID резюме
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные резюме
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateResumeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ResumeEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Обновить резюме
+      tags:
+      - resumes
+  /resumes/{id}/archive:
+    post:
+      description: Переводит резюме в архив
+      parameters:
+      - description: ID резюме
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ResumeEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Архивировать резюме
+      tags:
+      - resumes
+  /resumes/me:
+    get:
+      description: Возвращает список резюме текущего пользователя
+      parameters:
+      - description: Статус
+        in: query
+        name: status
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ResumeListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Список моих резюме
+      tags:
+      - resumes
+  /users/me:
+    get:
+      description: Возвращает профиль текущего авторизованного пользователя
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Текущий пользователь
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Обновляет данные текущего авторизованного пользователя
+      parameters:
+      - description: Данные пользователя
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.UserEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Обновить текущего пользователя
+      tags:
+      - users
+  /vacancies:
+    get:
+      description: Возвращает публичный список опубликованных вакансий
+      parameters:
+      - description: Поисковый запрос
+        in: query
+        name: q
+        type: string
+      - description: Город
+        in: query
+        name: city
+        type: string
+      - description: Страна
+        in: query
+        name: country
+        type: string
+      - description: Тип занятости
+        in: query
+        name: employmentType
+        type: string
+      - description: Формат работы
+        in: query
+        name: workFormat
+        type: string
+      - description: Уровень опыта
+        in: query
+        name: experienceLevel
+        type: string
+      - description: Зарплата от
+        in: query
+        name: salaryFrom
+        type: string
+      - description: Зарплата до
+        in: query
+        name: salaryTo
+        type: string
+      - description: Поле сортировки
+        in: query
+        name: sortBy
+        type: string
+      - description: Порядок сортировки
+        in: query
+        name: sortOrder
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyListEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Список вакансий
+      tags:
+      - vacancies
+    post:
+      consumes:
+      - application/json
+      description: Создает новую вакансию от лица работодателя или рекрутера
+      parameters:
+      - description: Вакансия
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateVacancyRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Создать вакансию
+      tags:
+      - vacancies
+  /vacancies/{id}:
+    get:
+      description: Возвращает опубликованную вакансию по ID
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Получить вакансию
+      tags:
+      - vacancies
+    put:
+      consumes:
+      - application/json
+      description: Обновляет вакансию работодателя или рекрутера
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные вакансии
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateVacancyRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Обновить вакансию
+      tags:
+      - vacancies
+  /vacancies/{id}/archive:
+    post:
+      description: Переводит вакансию в архив
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Архивировать вакансию
+      tags:
+      - vacancies
+  /vacancies/{id}/moderation:
+    post:
+      description: Переводит вакансию в статус модерации
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Отправить вакансию на модерацию
+      tags:
+      - vacancies
+  /vacancies/{id}/publish:
+    post:
+      description: Публикует вакансию
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      summary: Опубликовать вакансию
+      tags:
+      - vacancies
+  /vacancies/{vacancyId}/applications:
+    get:
+      description: Возвращает список откликов по вакансии с учетом прав доступа
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: vacancyId
+        required: true
+        type: integer
+      - description: Статус отклика
+        in: query
+        name: status
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ApplicationListEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Отклики по вакансии
+      tags:
+      - applications
+  /vacancies/manage/{id}:
+    get:
+      description: Возвращает вакансию по ID с учетом прав работодателя, рекрутера
+        или администратора
+      parameters:
+      - description: ID вакансии
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Получить вакансию для управления
+      tags:
+      - vacancies
+  /vacancies/me:
+    get:
+      description: Возвращает список вакансий текущего работодателя или рекрутера
+      parameters:
+      - description: Статус вакансии
+        in: query
+        name: status
+        type: string
+      - description: Страница
+        in: query
+        name: page
+        type: string
+      - description: Размер страницы
+        in: query
+        name: pageSize
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.VacancyListEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Мои вакансии
+      tags:
+      - vacancies
+securityDefinitions:
+  BearerAuth:
+    description: 'Введите JWT токен в формате: Bearer {token}'
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
